@@ -1,2 +1,8 @@
-# heritage-network
-AI-powered knowledge sharing platform built during College Ideathon 2025 to preserve mentor wisdom and empower youth through smart learning.
+# Heritage Network
+
+## 🔗 Live Demo
+https://stillkadak.github.io/heritage-network/
+
+## 📌 About the Project
+Heritage Network is an ideathon project developed in 2025 to bridge 
+generational knowledge gaps using a modern, AI-inspired web platform.
