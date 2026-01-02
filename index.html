@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Network - AI-Powered Knowledge Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --warm: #f39c12;
+            --success: #27ae60;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-left::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,192C672,181,768,139,864,138.7C960,139,1056,181,1152,181.3C1248,181,1344,139,1392,117.3L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .login-left-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+            background: white;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            color: var(--warm);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .login-form {
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .login-footer {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .login-footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+        }
+
+        /* Header Styles */
+        .dashboard-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            margin-right: 15px;
+        }
+
+        .language-selector select {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+        }
+
+        /* Main Content */
+        .dashboard-main {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--primary);
+            color: white;
+            padding: 20px 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--warm);
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            padding: 30px;
+            background: #f5f7fa;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        /* Video Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-thumbnail {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.05);
+        }
+
+        .video-thumbnail .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.2);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .video-card:hover .video-thumbnail .play-btn {
+            opacity: 1;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            background: var(--light);
+            color: var(--dark);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+
+        .action-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Video Player Page */
+        .video-player-container {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            color: var(--secondary);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .video-player {
+            width: 100%;
+            height: 500px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-player video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .player-controls {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .control-left, .control-right {
+            display: flex;
+            gap: 15px;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+        }
+
+        .control-btn:hover {
+            color: var(--secondary);
+        }
+
+        /* AI Features Section */
+        .ai-features {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .ai-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ai-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .ai-card-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-card-title i {
+            color: var(--warm);
+        }
+
+        .summary-content {
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .summary-content p {
+            margin-bottom: 15px;
+        }
+
+        .summary-points {
+            list-style: none;
+        }
+
+        .summary-points li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .summary-points li:last-child {
+            border-bottom: none;
+        }
+
+        .summary-points i {
+            color: var(--success);
+            margin-top: 3px;
+        }
+
+        .question-form {
+            margin-top: 20px;
+        }
+
+        .question-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .suggested-questions {
+            margin-top: 20px;
+        }
+
+        .suggested-title {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .question-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .question-tag {
+            background: var(--light);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .question-tag:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Language Translation Section */
+        .language-translation {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .translation-title {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .language-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .language-option {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .language-option:hover {
+            background: var(--light);
+        }
+
+        .language-option.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* Page Content Styles */
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .login-container {
+                flex-direction: column;
+            }
+            
+            .dashboard-main {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                order: 2;
+            }
+            
+            .content {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-bar {
+                max-width: 100%;
+                margin: 10px 0;
+            }
+            
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .language-options {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-left">
+            <div class="login-left-content">
+                <div class="logo">
+                    <i class="fas fa-network-wired"></i>
+                    <span>Heritage Network</span>
+                </div>
+                <p class="tagline">Preserving Wisdom. Empowering Youth. Bridging Generations.</p>
+                <div class="visual-bridge">
+                    <div class="avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    
+                    <div class="connection">
+                        <div class="connection-line"></div>
+                        <i class="fas fa-network-wired"></i>
+                        <div class="connection-line"></div>
+                    </div>
+                    
+                    <div class="avatar">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="login-right">
+            <div class="login-form">
+                <h2>Welcome Back</h2>
+                <p>Sign in to continue your knowledge journey</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="login-footer">
+                    <p>Don't have an account? <a href="#">Sign up here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="container header-content">
+                <div class="logo">
+                    <i class="fas fa-network-wired"></i>
+                    <span>Heritage Network</span>
+                </div>
+                
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for knowledge, skills, mentors...">
+                </div>
+                
+                <div class="user-menu">
+                    <div class="language-selector">
+                        <select id="languageSelector">
+                            <option value="en">English</option>
+                            <option value="hi">Hindi</option>
+                            <option value="bn">Bengali</option>
+                            <option value="te">Telugu</option>
+                            <option value="mr">Marathi</option>
+                            <option value="ta">Tamil</option>
+                            <option value="ur">Urdu</option>
+                            <option value="gu">Gujarati</option>
+                            <option value="kn">Kannada</option>
+                            <option value="ml">Malayalam</option>
+                            <option value="or">Odia</option>
+                            <option value="pa">Punjabi</option>
+                            <option value="as">Assamese</option>
+                            <option value="mai">Maithili</option>
+                            <option value="sa">Sanskrit</option>
+                        </select>
+                    </div>
+                    <div class="user-avatar">AP</div>
+                    <span>Arjun Patel</span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <div class="dashboard-main">
+            <!-- Sidebar -->
+            <nav class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="nav-link active" data-page="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="learning"><i class="fas fa-play-circle"></i> My Learning</a></li>
+                    <li><a href="#" class="nav-link" data-page="mentors"><i class="fas fa-users"></i> Mentors</a></li>
+                    <li><a href="#" class="nav-link" data-page="library"><i class="fas fa-book"></i> Knowledge Library</a></li>
+                    <li><a href="#" class="nav-link" data-page="vr"><i class="fas fa-vr-cardboard"></i> VR Experiences</a></li>
+                    <li><a href="#" class="nav-link" data-page="settings"><i class="fas fa-cog"></i> Settings</a></li>
+                    <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Content Area -->
+            <main class="content">
+                <!-- Dashboard Page -->
+                <div class="page-content active" id="dashboard-page">
+                    <div class="content-header">
+                        <h1 class="page-title">Dashboard</h1>
+                    </div>
+                    
+                    <div class="welcome-section">
+                        <div class="ai-card">
+                            <h3 class="ai-card-title">
+                                <i class="fas fa-user"></i> Welcome, Arjun!
+                            </h3>
+                            <p>Your learning journey continues. Here's what's new for you:</p>
+                            <div class="summary-points">
+                                <li><i class="fas fa-check"></i> <span>2 new videos in your recommended list</span></li>
+                                <li><i class="fas fa-check"></i> <span>1 mentor available for consultation this week</span></li>
+                                <li><i class="fas fa-check"></i> <span>Your progress: 65% complete in "Financial Wisdom" course</span></li>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-grid" id="dashboardVideoGrid">
+                        <!-- Featured videos will be dynamically generated -->
+                    </div>
+                </div>
+                
+                <!-- My Learning Page -->
+                <div class="page-content" id="learning-page">
+                    <div class="content-header">
+                        <h1 class="page-title">My Learning</h1>
+                    </div>
+                    
+                    <div class="ai-card">
+                        <h3 class="ai-card-title">
+                            <i class="fas fa-chart-line"></i> Learning Progress
+                        </h3>
+                        <p>Track your progress across different knowledge areas:</p>
+                        <div class="summary-points">
+                            <li><i class="fas fa-book"></i> <span>Financial Wisdom: 65% complete</span></li>
+                            <li><i class="fas fa-book"></i> <span>Traditional Crafts: 30% complete</span></li>
+                            <li><i class="fas fa-book"></i> <span>Career Navigation: 45% complete</span></li>
+                            <li><i class="fas fa-book"></i> <span>Life Skills: 20% complete</span></li>
+                        </div>
+                    </div>
+                    
+                    <div class="video-grid" id="learningVideoGrid">
+                        <!-- Continue learning videos will be dynamically generated -->
+                    </div>
+                </div>
+                
+                <!-- Mentors Page -->
+                <div class="page-content" id="mentors-page">
+                    <div class="content-header">
+                        <h1 class="page-title">Mentors</h1>
+                    </div>
+                    
+                    <div class="ai-card">
+                        <h3 class="ai-card-title">
+                            <i class="fas fa-users"></i> Connect with Wisdom Keepers
+                        </h3>
+                        <p>Our mentors bring decades of experience in their respective fields:</p>
+                        <div class="mentor-list">
+                            <div class="mentor-card">
+                                <h4>Rajesh Kumar</h4>
+                                <p>Financial Planning Expert with 40 years of experience</p>
+                                <button class="btn btn-primary">Request Session</button>
+                            </div>
+                            <div class="mentor-card">
+                                <h4>Priya Sharma</h4>
+                                <p>Traditional Crafts Master specializing in woodworking</p>
+                                <button class="btn btn-primary">Request Session</button>
+                            </div>
+                            <div class="mentor-card">
+                                <h4>Vikram Singh</h4>
+                                <p>Career Coach with 35 years in corporate leadership</p>
+                                <button class="btn btn-primary">Request Session</button>
+                            </div>
+                            <div class="mentor-card">
+                                <h4>Anita Desai</h4>
+                                <p>Culinary Heritage Expert preserving family recipes</p>
+                                <button class="btn btn-primary">Request Session</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Knowledge Library Page -->
+                <div class="page-content" id="library-page">
+                    <div class="content-header">
+                        <h1 class="page-title">Knowledge Library</h1>
+                        <div class="filter-options">
+                            <select class="form-control" id="categoryFilter" style="width: auto;">
+                                <option>All Categories</option>
+                                <option>Life Skills</option>
+                                <option>Career Advice</option>
+                                <option>Traditional Crafts</option>
+                                <option>Financial Wisdom</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Video Grid -->
+                    <div class="video-grid" id="videoGrid">
+                        <!-- Video cards will be dynamically generated -->
+                    </div>
+                    
+                    <!-- Video Player -->
+                    <div class="video-player-container" id="videoPlayerContainer">
+                        <div class="player-header">
+                            <button class="back-btn" id="backToLibrary">
+                                <i class="fas fa-arrow-left"></i> Back to Library
+                            </button>
+                            <h2 id="currentVideoTitle">Video Title</h2>
+                        </div>
+                        
+                        <div class="video-player" id="videoPlayer">
+                            <!-- Video element will be dynamically added -->
+                        </div>
+                        
+                        <div class="player-controls">
+                            <div class="control-left">
+                                <button class="control-btn" id="downloadBtn">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                                <button class="control-btn">
+                                    <i class="fas fa-bookmark"></i> Save
+                                </button>
+                            </div>
+                            <div class="control-right">
+                                <button class="control-btn">
+                                    <i class="fas fa-share-alt"></i> Share
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Features Section -->
+                    <div class="ai-features" id="aiFeatures">
+                        <div class="ai-card">
+                            <h3 class="ai-card-title">
+                                <i class="fas fa-robot"></i> AI Summary
+                            </h3>
+                            <div class="summary-content" id="summaryContent">
+                                <!-- Summary will be dynamically generated -->
+                            </div>
+                            
+                            <!-- Language Translation -->
+                            <div class="language-translation">
+                                <h4 class="translation-title">Translate Summary</h4>
+                                <div class="language-options" id="summaryLanguageOptions">
+                                    <!-- Language options will be dynamically generated -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-card">
+                            <h3 class="ai-card-title">
+                                <i class="fas fa-question-circle"></i> Ask Questions
+                            </h3>
+                            <div class="question-form">
+                                <input type="text" class="question-input" id="questionInput" placeholder="Ask a question about this content...">
+                                <button class="btn btn-primary" id="askQuestionBtn">Ask</button>
+                                
+                                <div class="suggested-questions">
+                                    <p class="suggested-title">Suggested questions:</p>
+                                    <div class="question-tags" id="suggestedQuestions">
+                                        <!-- Suggested questions will be dynamically generated -->
+                                    </div>
+                                </div>
+                                
+                                <!-- Question Answers -->
+                                <div id="questionAnswers" style="margin-top: 20px;">
+                                    <!-- Answers will be dynamically generated -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- VR Experiences Page -->
+                <div class="page-content" id="vr-page">
+                    <div class="content-header">
+                        <h1 class="page-title">VR Experiences</h1>
+                    </div>
+                    
+                    <div class="ai-card">
+                        <h3 class="ai-card-title">
+                            <i class="fas fa-vr-cardboard"></i> Immersive Learning
+                        </h3>
+                        <p>Step into virtual environments to experience traditional crafts and skills firsthand:</p>
+                        <div class="summary-points">
+                            <li><i class="fas fa-cube"></i> <span>Traditional Pottery Workshop</span></li>
+                            <li><i class="fas fa-cube"></i> <span>Weaving Demonstration</span></li>
+                            <li><i class="fas fa-cube"></i> <span>Historical Market Exploration</span></li>
+                            <li><i class="fas fa-cube"></i> <span>Ancient Architectural Sites</span></li>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top: 20px;">Explore VR Library</button>
+                    </div>
+                </div>
+                
+                <!-- Settings Page -->
+                <div class="page-content" id="settings-page">
+                    <div class="content-header">
+                        <h1 class="page-title">Settings</h1>
+                    </div>
+                    
+                    <div class="ai-card">
+                        <h3 class="ai-card-title">
+                            <i class="fas fa-cog"></i> Account Preferences
+                        </h3>
+                        <div class="form-group">
+                            <label for="displayName">Display Name</label>
+                            <input type="text" id="displayName" class="form-control" value="Arjun Patel">
+                        </div>
+                        <div class="form-group">
+                            <label for="emailSettings">Email</label>
+                            <input type="email" id="emailSettings" class="form-control" value="arjun.patel@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="languagePreference">Preferred Language</label>
+                            <select id="languagePreference" class="form-control">
+                                <option value="en">English</option>
+                                <option value="hi">Hindi</option>
+                                <option value="bn">Bengali</option>
+                                <option value="te">Telugu</option>
+                                <option value="mr">Marathi</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary">Save Changes</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Sample video data with Indian names and real video URLs
+        const videos = [
+            {
+                id: 1,
+                title: "Financial Wisdom: Building Wealth Over Time",
+                duration: "24:15",
+                mentor: "Rajesh Kumar",
+                category: "Financial Wisdom",
+                thumbnail: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+                summary: "In this session, Rajesh shares his 40 years of experience in personal finance management. He discusses the importance of compound interest, disciplined saving, and long-term investment strategies. Key lessons include starting early, diversifying investments, and avoiding emotional financial decisions.",
+                keyPoints: [
+                    "The power of compound interest over decades",
+                    "How to create a sustainable budget",
+                    "Investment strategies for different life stages",
+                    "Common financial pitfalls to avoid",
+                    "Building emergency funds and retirement planning"
+                ],
+                questions: [
+                    "What is the minimum amount needed to start investing?",
+                    "How do I recover from financial mistakes?",
+                    "What are the best investment options for beginners?",
+                    "How much should I save from my monthly income?",
+                    "What's the difference between stocks and bonds?"
+                ]
+            },
+            {
+                id: 2,
+                title: "Traditional Woodworking Techniques",
+                duration: "32:40",
+                mentor: "Priya Sharma",
+                category: "Traditional Crafts",
+                thumbnail: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+                summary: "Priya demonstrates traditional woodworking techniques passed down through three generations. She covers tool selection, wood preparation, joinery methods, and finishing techniques. This session preserves knowledge that is becoming increasingly rare in the modern era.",
+                keyPoints: [
+                    "Selecting the right wood for different projects",
+                    "Essential hand tools and their proper use",
+                    "Traditional joinery techniques without nails",
+                    "Finishing methods for durability and beauty",
+                    "Maintaining and sharpening tools"
+                ],
+                questions: [
+                    "What type of wood is best for beginners?",
+                    "How do I prevent wood from splitting?",
+                    "What's the difference between hardwood and softwood?",
+                    "How can I identify quality wood?",
+                    "What safety precautions should I take?"
+                ]
+            },
+            {
+                id: 3,
+                title: "Career Navigation: Finding Your Path",
+                duration: "28:30",
+                mentor: "Vikram Singh",
+                category: "Career Advice",
+                thumbnail: "https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+                summary: "Vikram shares insights from his 35-year career across multiple industries. He discusses how to identify your strengths, navigate career changes, build meaningful professional relationships, and find fulfillment in your work. This session is valuable for both early-career and experienced professionals.",
+                keyPoints: [
+                    "Identifying your core strengths and passions",
+                    "Strategies for successful career transitions",
+                    "Building and maintaining professional networks",
+                    "Negotiating salary and benefits effectively",
+                    "Balancing ambition with personal fulfillment"
+                ],
+                questions: [
+                    "How do I know when it's time to change careers?",
+                    "What's the best way to approach networking?",
+                    "How important is a college degree today?",
+                    "Should I prioritize salary or job satisfaction?",
+                    "How do I recover from career setbacks?"
+                ]
+            },
+            {
+                id: 4,
+                title: "Preserving Family Recipes and Traditions",
+                duration: "19:55",
+                mentor: "Anita Desai",
+                category: "Life Skills",
+                thumbnail: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+                summary: "Anita demonstrates how to preserve family culinary traditions while adapting them for modern kitchens. She shares techniques for documenting recipes, adjusting measurements, and maintaining the essence of traditional dishes. This session emphasizes the cultural importance of food heritage.",
+                keyPoints: [
+                    "Documenting family recipes accurately",
+                    "Adapting traditional cooking methods for modern kitchens",
+                    "Preserving food using traditional techniques",
+                    "Teaching culinary skills to the next generation",
+                    "The cultural significance of food traditions"
+                ],
+                questions: [
+                    "How can I adjust recipes for dietary restrictions?",
+                    "What's the best way to document family recipes?",
+                    "How do I preserve foods without modern equipment?",
+                    "Can traditional recipes be made healthier?",
+                    "How do I interest younger generations in cooking?"
+                ]
+            }
+        ];
+
+        // Indian languages data
+        const indianLanguages = [
+            { code: 'en', name: 'English' },
+            { code: 'hi', name: 'Hindi' },
+            { code: 'bn', name: 'Bengali' },
+            { code: 'te', name: 'Telugu' },
+            { code: 'mr', name: 'Marathi' },
+            { code: 'ta', name: 'Tamil' },
+            { code: 'ur', name: 'Urdu' },
+            { code: 'gu', name: 'Gujarati' },
+            { code: 'kn', name: 'Kannada' },
+            { code: 'ml', name: 'Malayalam' },
+            { code: 'or', name: 'Odia' },
+            { code: 'pa', name: 'Punjabi' },
+            { code: 'as', name: 'Assamese' },
+            { code: 'mai', name: 'Maithili' },
+            { code: 'sa', name: 'Sanskrit' }
+        ];
+
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const dashboard = document.getElementById('dashboard');
+        const loginForm = document.getElementById('loginForm');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const videoGrid = document.getElementById('videoGrid');
+        const videoPlayerContainer = document.getElementById('videoPlayerContainer');
+        const backToLibrary = document.getElementById('backToLibrary');
+        const currentVideoTitle = document.getElementById('currentVideoTitle');
+        const summaryContent = document.getElementById('summaryContent');
+        const suggestedQuestions = document.getElementById('suggestedQuestions');
+        const questionInput = document.getElementById('questionInput');
+        const askQuestionBtn = document.getElementById('askQuestionBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const aiFeatures = document.getElementById('aiFeatures');
+        const languageSelector = document.getElementById('languageSelector');
+        const summaryLanguageOptions = document.getElementById('summaryLanguageOptions');
+        const questionAnswers = document.getElementById('questionAnswers');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageContents = document.querySelectorAll('.page-content');
+        const videoPlayer = document.getElementById('videoPlayer');
+
+        // Current video state
+        let currentVideo = null;
+        let currentLanguage = 'en';
+        let askedQuestions = [];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in (in a real app, this would check localStorage or a session)
+            const isLoggedIn = localStorage.getItem('heritageNetworkLoggedIn');
+            if (isLoggedIn) {
+                showDashboard();
+            }
+            
+            // Render video grid
+            renderVideoGrid();
+            renderDashboardVideos();
+            renderLearningVideos();
+            renderLanguageOptions();
+            
+            // Set up event listeners
+            setupEventListeners();
+        });
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Login form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // In a real app, this would validate credentials with a server
+                localStorage.setItem('heritageNetworkLoggedIn', 'true');
+                showDashboard();
+            });
+            
+            // Logout button
+            logoutBtn.addEventListener('click', function() {
+                localStorage.removeItem('heritageNetworkLoggedIn');
+                showLogin();
+            });
+            
+            // Back to library button
+            backToLibrary.addEventListener('click', function() {
+                showVideoLibrary();
+            });
+            
+            // Ask question button
+            askQuestionBtn.addEventListener('click', function() {
+                askQuestion();
+            });
+            
+            // Download button
+            downloadBtn.addEventListener('click', function() {
+                downloadVideo();
+            });
+            
+            // Allow pressing Enter to ask question
+            questionInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    askQuestion();
+                }
+            });
+            
+            // Language selector change
+            languageSelector.addEventListener('change', function() {
+                currentLanguage = this.value;
+                updateLanguage();
+            });
+            
+            // Category filter change
+            categoryFilter.addEventListener('change', function() {
+                filterVideosByCategory(this.value);
+            });
+            
+            // Navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    showPage(page);
+                    
+                    // Update active state
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        }
+
+        // Show dashboard
+        function showDashboard() {
+            loginPage.style.display = 'none';
+            dashboard.style.display = 'block';
+            showPage('dashboard');
+        }
+
+        // Show login page
+        function showLogin() {
+            loginPage.style.display = 'flex';
+            dashboard.style.display = 'none';
+        }
+
+        // Show specific page
+        function showPage(pageId) {
+            pageContents.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            
+            if (pageId === 'library') {
+                showVideoLibrary();
+            }
+        }
+
+        // Show video library
+        function showVideoLibrary() {
+            videoPlayerContainer.style.display = 'none';
+            videoGrid.style.display = 'grid';
+            aiFeatures.style.display = 'none';
+        }
+
+        // Show video player
+        function showVideoPlayer(videoId) {
+            // Find the video
+            currentVideo = videos.find(video => video.id === videoId);
+            
+            if (!currentVideo) return;
+            
+            // Update UI
+            videoGrid.style.display = 'none';
+            videoPlayerContainer.style.display = 'block';
+            aiFeatures.style.display = 'grid';
+            
+            // Set video title
+            currentVideoTitle.textContent = currentVideo.title;
+            
+            // Create video element
+            videoPlayer.innerHTML = `
+                <video controls autoplay>
+                    <source src="${currentVideo.videoUrl}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            `;
+            
+            // Generate summary
+            generateSummary();
+            
+            // Generate suggested questions
+            generateSuggestedQuestions();
+            
+            // Clear previous questions and answers
+            questionAnswers.innerHTML = '';
+            askedQuestions = [];
+        }
+
+        // Render video grid
+        function renderVideoGrid() {
+            videoGrid.innerHTML = '';
+            
+            videos.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                videoCard.innerHTML = `
+                    <div class="video-thumbnail">
+                        <img src="${video.thumbnail}" alt="${video.title}">
+                        <div class="play-btn" data-video-id="${video.id}">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">${video.title}</h3>
+                        <div class="video-meta">
+                            <span><i class="far fa-clock"></i> ${video.duration}</span>
+                            <span><i class="fas fa-user"></i> ${video.mentor}</span>
+                        </div>
+                        <div class="video-actions">
+                            <button class="action-btn watch-btn" data-video-id="${video.id}">
+                                <i class="fas fa-play"></i> Watch
+                            </button>
+                            <button class="action-btn save-btn">
+                                <i class="far fa-bookmark"></i> Save
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                videoGrid.appendChild(videoCard);
+            });
+            
+            // Add event listeners to watch buttons
+            document.querySelectorAll('.watch-btn, .play-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const videoId = parseInt(this.getAttribute('data-video-id'));
+                    showVideoPlayer(videoId);
+                });
+            });
+        }
+
+        // Render dashboard videos
+        function renderDashboardVideos() {
+            const dashboardVideoGrid = document.getElementById('dashboardVideoGrid');
+            dashboardVideoGrid.innerHTML = '';
+            
+            // Show first 2 videos as featured
+            videos.slice(0, 2).forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                videoCard.innerHTML = `
+                    <div class="video-thumbnail">
+                        <img src="${video.thumbnail}" alt="${video.title}">
+                        <div class="play-btn" data-video-id="${video.id}">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">${video.title}</h3>
+                        <div class="video-meta">
+                            <span><i class="far fa-clock"></i> ${video.duration}</span>
+                            <span><i class="fas fa-user"></i> ${video.mentor}</span>
+                        </div>
+                        <div class="video-actions">
+                            <button class="action-btn watch-btn" data-video-id="${video.id}">
+                                <i class="fas fa-play"></i> Watch
+                            </button>
+                            <button class="action-btn save-btn">
+                                <i class="far fa-bookmark"></i> Save
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                dashboardVideoGrid.appendChild(videoCard);
+            });
+            
+            // Add event listeners to watch buttons
+            document.querySelectorAll('#dashboardVideoGrid .watch-btn, #dashboardVideoGrid .play-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const videoId = parseInt(this.getAttribute('data-video-id'));
+                    showVideoPlayer(videoId);
+                    showPage('library');
+                });
+            });
+        }
+
+        // Render learning videos
+        function renderLearningVideos() {
+            const learningVideoGrid = document.getElementById('learningVideoGrid');
+            learningVideoGrid.innerHTML = '';
+            
+            // Show all videos for learning page
+            videos.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                videoCard.innerHTML = `
+                    <div class="video-thumbnail">
+                        <img src="${video.thumbnail}" alt="${video.title}">
+                        <div class="play-btn" data-video-id="${video.id}">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">${video.title}</h3>
+                        <div class="video-meta">
+                            <span><i class="far fa-clock"></i> ${video.duration}</span>
+                            <span><i class="fas fa-user"></i> ${video.mentor}</span>
+                        </div>
+                        <div class="video-actions">
+                            <button class="action-btn watch-btn" data-video-id="${video.id}">
+                                <i class="fas fa-play"></i> Watch
+                            </button>
+                            <button class="action-btn save-btn">
+                                <i class="far fa-bookmark"></i> Save
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                learningVideoGrid.appendChild(videoCard);
+            });
+            
+            // Add event listeners to watch buttons
+            document.querySelectorAll('#learningVideoGrid .watch-btn, #learningVideoGrid .play-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const videoId = parseInt(this.getAttribute('data-video-id'));
+                    showVideoPlayer(videoId);
+                    showPage('library');
+                });
+            });
+        }
+
+        // Render language options
+        function renderLanguageOptions() {
+            summaryLanguageOptions.innerHTML = '';
+            
+            indianLanguages.forEach(language => {
+                const languageOption = document.createElement('div');
+                languageOption.className = `language-option ${language.code === 'en' ? 'active' : ''}`;
+                languageOption.textContent = language.name;
+                languageOption.setAttribute('data-lang', language.code);
+                
+                languageOption.addEventListener('click', function() {
+                    // Update active state
+                    document.querySelectorAll('.language-option').forEach(opt => {
+                        opt.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Translate summary
+                    translateSummary(this.getAttribute('data-lang'));
+                });
+                
+                summaryLanguageOptions.appendChild(languageOption);
+            });
+        }
+
+        // Generate AI summary
+        function generateSummary() {
+            if (!currentVideo) return;
+            
+            let summaryHTML = `
+                <p>${currentVideo.summary}</p>
+                <h4>Key Points:</h4>
+                <ul class="summary-points">
+            `;
+            
+            currentVideo.keyPoints.forEach(point => {
+                summaryHTML += `
+                    <li>
+                        <i class="fas fa-check"></i>
+                        <span>${point}</span>
+                    </li>
+                `;
+            });
+            
+            summaryHTML += '</ul>';
+            
+            summaryContent.innerHTML = summaryHTML;
+        }
+
+        // Generate suggested questions
+        function generateSuggestedQuestions() {
+            if (!currentVideo) return;
+            
+            let questionsHTML = '';
+            
+            currentVideo.questions.forEach(question => {
+                questionsHTML += `<div class="question-tag">${question}</div>`;
+            });
+            
+            suggestedQuestions.innerHTML = questionsHTML;
+            
+            // Add event listeners to suggested questions
+            document.querySelectorAll('.question-tag').forEach(tag => {
+                tag.addEventListener('click', function() {
+                    questionInput.value = this.textContent;
+                });
+            });
+        }
+
+        // Ask question function
+        function askQuestion() {
+            const question = questionInput.value.trim();
+            
+            if (!question) {
+                alert('Please enter a question');
+                return;
+            }
+            
+            // Check if question was already asked
+            if (askedQuestions.includes(question)) {
+                alert('You have already asked this question. Check the answers below.');
+                return;
+            }
+            
+            // Add to asked questions
+            askedQuestions.push(question);
+            
+            // In a real app, this would send the question to an AI API
+            // For this demo, we'll simulate a response based on the video content
+            let answer = generateAIAnswer(question);
+            
+            // Display the question and answer
+            const questionAnswerHTML = `
+                <div class="question-answer" style="margin-bottom: 20px; padding: 15px; background: var(--light); border-radius: 8px;">
+                    <div class="question" style="font-weight: bold; margin-bottom: 10px;">
+                        <i class="fas fa-question-circle" style="color: var(--secondary);"></i> ${question}
+                    </div>
+                    <div class="answer">
+                        <i class="fas fa-robot" style="color: var(--warm);"></i> ${answer}
+                    </div>
+                </div>
+            `;
+            
+            questionAnswers.innerHTML = questionAnswerHTML + questionAnswers.innerHTML;
+            
+            // Clear the input
+            questionInput.value = '';
+        }
+
+        // Generate AI answer based on question
+        function generateAIAnswer(question) {
+            // In a real application, this would be a genuine AI-generated response
+            // For this demo, we'll create simple pattern-based responses
+            
+            const questionLower = question.toLowerCase();
+            
+            if (questionLower.includes('minimum') || questionLower.includes('start') || questionLower.includes('begin')) {
+                return "Based on the content you just watched, the mentor emphasized that you can start with any amount, but consistency matters more than the initial investment. Even small regular contributions can grow significantly over time due to compound interest.";
+            } else if (questionLower.includes('mistake') || questionLower.includes('recover')) {
+                return "The mentor shared that financial recovery begins with acknowledging the mistake, creating a revised plan, and maintaining discipline. Many successful people have recovered from financial setbacks by learning from their errors and adjusting their strategies.";
+            } else if (questionLower.includes('investment') || questionLower.includes('option')) {
+                return "For beginners, the mentor recommended starting with low-cost index funds or mutual funds that provide diversification. As you gain experience and knowledge, you can explore other investment vehicles that match your risk tolerance and financial goals.";
+            } else if (questionLower.includes('save') || questionLower.includes('income')) {
+                return "A good rule of thumb mentioned in the video is to save at least 20% of your monthly income, though this can vary based on your financial obligations and goals. The key is to pay yourself first before allocating money to discretionary spending.";
+            } else if (questionLower.includes('stock') || questionLower.includes('bond')) {
+                return "Stocks represent ownership in companies and offer higher growth potential but with more volatility. Bonds are debt instruments that provide regular interest payments with lower risk. A balanced portfolio typically includes both to manage risk while pursuing growth.";
+            } else {
+                return "Based on the content you just watched, the answer would relate to the key principles discussed: long-term thinking, disciplined execution, and continuous learning. The mentor emphasized that success in this area comes from consistency rather than seeking quick solutions.";
+            }
+        }
+
+        // Translate summary
+        function translateSummary(languageCode) {
+            // In a real application, this would call a translation API
+            // For this demo, we'll just show a message
+            const language = indianLanguages.find(lang => lang.code === languageCode);
+            
+            summaryContent.innerHTML = `
+                <p>Translating to ${language.name}...</p>
+                <p><em>(In a real application, this would display the actual translated content)</em></p>
+                <p>${currentVideo.summary}</p>
+                <h4>Key Points:</h4>
+                <ul class="summary-points">
+                    ${currentVideo.keyPoints.map(point => `
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span>${point}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+        }
+
+        // Update language across the application
+        function updateLanguage() {
+            // In a real application, this would update all text content to the selected language
+            // For this demo, we'll just show a confirmation
+            const language = indianLanguages.find(lang => lang.code === currentLanguage);
+            alert(`Language changed to ${language.name}. In a real application, all interface text would be translated.`);
+        }
+
+        // Filter videos by category
+        function filterVideosByCategory(category) {
+            if (category === 'All Categories') {
+                renderVideoGrid();
+                return;
+            }
+            
+            const filteredVideos = videos.filter(video => video.category === category);
+            
+            videoGrid.innerHTML = '';
+            
+            filteredVideos.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'video-card';
+                videoCard.innerHTML = `
+                    <div class="video-thumbnail">
+                        <img src="${video.thumbnail}" alt="${video.title}">
+                        <div class="play-btn" data-video-id="${video.id}">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">${video.title}</h3>
+                        <div class="video-meta">
+                            <span><i class="far fa-clock"></i> ${video.duration}</span>
+                            <span><i class="fas fa-user"></i> ${video.mentor}</span>
+                        </div>
+                        <div class="video-actions">
+                            <button class="action-btn watch-btn" data-video-id="${video.id}">
+                                <i class="fas fa-play"></i> Watch
+                            </button>
+                            <button class="action-btn save-btn">
+                                <i class="far fa-bookmark"></i> Save
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                videoGrid.appendChild(videoCard);
+            });
+            
+            // Add event listeners to watch buttons
+            document.querySelectorAll('.watch-btn, .play-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const videoId = parseInt(this.getAttribute('data-video-id'));
+                    showVideoPlayer(videoId);
+                });
+            });
+        }
+
+        // Download video function
+        function downloadVideo() {
+            if (!currentVideo) return;
+            
+            // In a real app, this would trigger a download of the video file
+            // For this demo, we'll just show a confirmation
+            alert(`Downloading: "${currentVideo.title}"\n\n(Note: In a real application, this would download the actual video file)`);
+        }
+    </script>
+</body>
+</html>
